@@ -31,6 +31,15 @@ bonus                 <- search the best k
 exit
 ```
 
+Output of that session (copied from the CI log, the price varies slightly
+from run to run because ties are broken at random):
+
+```text
+The predicted price is : 82.40 $
+Calculation time estimate : 72 sec
+The most efficient value of k is : 9
+```
+
 The same scripted session runs on every push in [GitHub Actions](https://github.com/Abdellah427/Algorithme_KNN/actions/workflows/ci.yml).
 
 ## How it works
