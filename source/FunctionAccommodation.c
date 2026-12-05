@@ -60,7 +60,7 @@ void Edit_Accommodation_By_User(PAccommodation Accommodation) // modify the acco
 void Distance(PAccommodation Accommodation1,PAccommodation Accommodation2) // Calculates the distances and the total distance between 2 accommodations
 {
     int i;
-    float distance;
+    float distance = 0; // must start at 0: it accumulates the squared gaps
   
     for (i=0; i<3;i++) 
     {
@@ -162,8 +162,8 @@ float Predict_Price(PAccommodation Accommodation,PAccommodation table,int size, 
 float Calculate_MAO(PAccommodation tabTest,float* tabPrediction,int sizeTest)
 {
     int i;
-    float MAO;
-    for(i=0;i<sizeTest;i++) MAO += abs(tabPrediction[i]-(tabTest+i)->price);
+    float MAO = 0; // must start at 0: it accumulates the absolute errors
+    for(i=0;i<sizeTest;i++) MAO += fabsf(tabPrediction[i]-(tabTest+i)->price); // fabsf: abs() would truncate floats
     return MAO / sizeTest;
 }
 
